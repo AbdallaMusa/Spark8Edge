@@ -3,7 +3,7 @@ import { test } from 'node:test';
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
 const routes = [
   ['/', 'Creative training and talent in Nairobi', 'partner', 'nairobi-conversation'],
-  ['/organization', 'Find someone for your next project', 'talent', 'nairobi-desk'],
+  ['/organization', 'Find someone for your next project', 'talent'],
   ['/youth-hub', 'Training for creative and digital work', 'training', 'nairobi-desk'],
   ['/about-us', 'More ways to learn and do creative work', 'partner'],
   ['/partnerships', 'Partner with Spark8Edge', 'partner', 'nairobi-skyline'],
@@ -81,6 +81,16 @@ test('the project brief guide is linked and has a canonical search result', asyn
   assert.ok(html.includes('https://www.spark8edge.co.ke/guides/creative-project-brief'));
   assert.match(html, /property="og:image" content="[^\"]*talent\.jpg"/);
   assert.ok(html.includes('Download the brief template'));
+});
+test('all three homepage paths come before the first editorial photo', async () => {
+  const html = await (await fetch(base + '/')).text();
+  const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+  const firstPhoto = main.indexOf('<img');
+  assert.ok(firstPhoto > 0);
+  for (const path of ['/youth-hub', '/organization', '/partnerships']) {
+    const position = main.indexOf(`href="${path}"`);
+    assert.ok(position >= 0 && position < firstPhoto, `Expected ${path} before the photo`);
+  }
 });
 test('canonical sitemap includes the partnerships page', async () => {
   const response = await fetch(base + '/sitemap.xml');

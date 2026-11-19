@@ -17,7 +17,7 @@ export function HeaderNavigation() {
 
   return <>
     <nav className="desktop-nav" aria-label="Main navigation">{items}</nav>
-    <div className="desktop-contact"><ContactLink intent="partner">Talk to us</ContactLink></div>
+    <div className="desktop-contact"><ContactLink intent="partner">Discuss a partnership</ContactLink></div>
     <details className="mobile-menu" ref={menu} onBlur={(event) => {
       if (menu.current?.open && !event.currentTarget.contains(event.relatedTarget)) menu.current.open = false;
     }} onKeyDown={(event) => {
@@ -27,7 +27,7 @@ export function HeaderNavigation() {
       }
     }}>
       <summary ref={toggle}>Menu <span className="menu-glyph" aria-hidden="true"><i/><i/></span></summary>
-      <nav aria-label="Mobile navigation">{items}<ContactLink intent="partner">Talk to us on WhatsApp</ContactLink></nav>
+      <nav aria-label="Mobile navigation">{items}<ContactLink intent="partner">Discuss a partnership on WhatsApp</ContactLink></nav>
     </details>
   </>;
 }

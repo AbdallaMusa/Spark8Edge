@@ -1,28 +1,19 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { ContactBand } from "@/components/OfferPage";
-import { EditorialPhoto } from "@/components/EditorialPhoto";
 import ContactLink from "@/components/ContactLink";
 
 export const metadata = pageMetadata("/organization", "Find Creative and Digital Talent in Nairobi", "Need help with a video, design or campaign brief? Discuss your project with Spark8Edge and decide who you want to work with.", "talent");
 
 export default function Organisation() {
   return <>
-    <section className="hero-field" aria-labelledby="talent-title"><div className="wrap story-grid inside-split">
-      <div className="prose"><p className="eyebrow">Find talent · Nairobi</p><h1 id="talent-title">Find someone for your next project</h1><p className="lede">Need a designer, an editor or someone to film an event? Tell us about the work. We’ll discuss whether there’s a fit in the network we’re building.</p><ContactLink intent="talent">Share a brief on WhatsApp</ContactLink></div>
-      <EditorialPhoto photo="desk" priority />
+    <section className="talent-front" aria-labelledby="talent-title"><div className="wrap split-feature talent-grid">
+      <div className="front-copy"><p className="kicker">For organisations</p><h1 id="talent-title">Find someone for your next project</h1><p className="lede">Tell us what needs making. We’ll discuss whether there’s a fit in the network we’re building. You decide who to work with.</p><ContactLink intent="talent">Share a brief on WhatsApp</ContactLink></div>
+      <aside className="specimen talent-specimen" aria-label="Sample project brief"><p className="kicker">Sample brief · Not client work</p><h2>Campaign graphics for a youth group</h2><dl><div><dt>Make</dt><dd>A poster and two social graphics</dd></div><div><dt>For</dt><dd>People interested in a neighbourhood event</dd></div><div><dt>Agree first</dt><dd>Copy, formats, deadline and one approver</dd></div></dl><Link className="text-link" href="/guides/creative-project-brief" prefetch={false}>Use the brief template</Link></aside>
     </div></section>
-    <section className="wrap detail-grid" aria-labelledby="talent-work">
-      <div><p className="eyebrow">The kind of work to bring</p><h2 id="talent-work">Start with what you need made</h2></div>
-      <div className="prose"><p>A short event recap, graphics for a recruitment campaign or a set of photos for a website all make good starting points. You don’t need to know the exact job title of the person you’re looking for.</p><p>If you’re still working out the scope, say what the work needs to accomplish and what’s already decided.</p></div>
-    </section>
-    <section className="brief-section" id="brief" aria-labelledby="talent-brief"><div className="wrap detail-grid">
-      <div className="prose"><p className="eyebrow">Your first message</p><h2 id="talent-brief">What to include in your brief</h2><ul><li>What you need made and who it’s for</li><li>When you need it and your budget range</li><li>Who can give feedback and approve the work</li></ul></div>
-      <aside className="brief-example"><h3>Put it on one page</h3><p>Our example covers a community event video, including filming permissions and what needs to be handed over.</p><Link prefetch={false} className="text-link" href="/guides/creative-project-brief">Read the project brief guide</Link></aside>
-    </div></section>
-    <section className="wrap detail-grid" aria-labelledby="talent-process">
-      <h2 id="talent-process">How a talent enquiry works</h2><ol className="process-list"><li><strong>Share the brief.</strong> A rough version is enough to begin.</li><li><strong>Discuss the fit.</strong> We’ll talk about the skills and availability the work calls for. If we don’t have a match, we’ll say so.</li><li><strong>Make the decision.</strong> Review relevant work and agree on the scope and terms before anyone starts.</li></ol>
-    </section>
-    <ContactBand intent="talent" title="Send us what you have" action="Share a brief on WhatsApp" note="A few lines about the work, the deadline and the budget are enough to start." />
+    <section className="section-space" aria-labelledby="talent-work"><div className="wrap work-grid"><h2 id="talent-work">Bring the work, not a job title.</h2><ul className="work-list"><li><strong>Video</strong><span>An event recap or a set of short edits.</span></li><li><strong>Design</strong><span>A poster, a presentation or campaign graphics.</span></li><li><strong>Photography</strong><span>Images for a website, event or report.</span></li></ul></div></section>
+    <section className="warm-panel section-space" id="brief" aria-labelledby="talent-brief"><div className="wrap brief-grid"><div className="prose narrow"><h2 id="talent-brief">What belongs in the first message?</h2><p>You don’t need a finished proposal. Share enough to tell whether the project is ready to brief.</p><Link className="text-link" href="/guides/creative-project-brief" prefetch={false}>Read the project brief guide</Link></div><ul className="checklist"><li>What you need and who it’s for</li><li>Approximate deadline and budget range</li><li>Who will give feedback and approve the work</li></ul></div></section>
+    <section className="section-space" aria-labelledby="talent-process"><div className="wrap"><h2 id="talent-process">How a talent enquiry works</h2><ol className="step-grid"><li><h3>Send the rough brief</h3><p>A few lines about the work are enough.</p></li><li><h3>Discuss the fit</h3><p>We talk about what the work calls for. If there’s no match, we’ll say so.</p></li><li><h3>Make the decision</h3><p>Review relevant work and agree on scope and terms before starting.</p></li></ol></div></section>
+    <ContactBand intent="talent" title="Send us the rough version." action="Share a brief on WhatsApp" note="Start with what needs making, when you need it and the budget range." />
   </>;
 }

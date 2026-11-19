@@ -6,26 +6,13 @@ export const metadata = pageMetadata("/about-us", "About Spark8Edge and What We�
 
 export default function About() {
   return <>
-    <section className="hero-field" aria-labelledby="about-title"><div className="wrap detail-grid about-hero">
-      <div><p className="eyebrow">About Spark8Edge · Nairobi</p><h1 id="about-title">More ways to learn and do creative work</h1></div>
-      <div className="prose"><p className="lede">We want more people in Nairobi to have somewhere to practise a skill, get useful feedback and take on work they can point to.</p><Link prefetch={false} className="text-link" href="#building">See what we’re building first</Link></div>
+    <section className="about-front" aria-labelledby="about-title"><div className="wrap about-hero">
+      <p className="kicker">About Spark8Edge</p><h1 id="about-title">More ways to learn and do creative work</h1>
+      <p className="lede">We want more people in Nairobi to have somewhere to practise a skill, get useful feedback and take on work they can point to.</p><Link className="text-link" href="#building" prefetch={false}>See what we’re building</Link>
     </div></section>
-    <section className="wrap detail-grid" aria-labelledby="about-gap">
-      <div><p className="eyebrow">The gap we see</p><h2 id="about-gap">The first project can be the hardest to get</h2></div>
-      <div className="prose"><p>If you’re learning how to edit video or design for a client, you need practice that goes beyond following a tutorial. If you run a small organisation, you may have work ready to give someone but no clear place to look.</p><p>Spark8Edge is building a way for those two needs to meet.</p></div>
-    </section>
-    <section className="brief-section" id="building" aria-labelledby="about-building"><div className="wrap detail-grid">
-      <div><p className="eyebrow">What we’re building</p><h2 id="about-building">One programme and a local project network</h2></div>
-      <dl className="partner-list">
-        <div><dt>Practical training</dt><dd>Start with a skill you want to use. Ask what the programme covers before you decide whether to enrol.</dd></div>
-        <div><dt>Creative project briefs</dt><dd>Organisations bring work they need done. We discuss the skills it calls for; the organisation makes the final decision on who to work with.</dd></div>
-        <div><dt>Local partnerships</dt><dd>A community group might bring a venue or reach learners we couldn’t reach on our own. We work out what to test together before making commitments.</dd></div>
-      </dl>
-    </div></section>
-    <section className="wrap detail-grid" aria-labelledby="about-progress">
-      <div><p className="eyebrow">What progress would look like</p><h2 id="about-progress">Work people can build on</h2></div>
-      <div className="prose"><p>For a learner, progress could be an edited piece they can show someone and explain. For a partner, it could be a brief that’s clear enough to commission, or training that fits the people they support.</p><p>Those are the outcomes we want to work towards, not results we claim to have delivered.</p><Link prefetch={false} className="text-link" href="/partnerships">See how to get involved</Link></div>
-    </section>
-    <ContactBand intent="partner" title="Help shape what we build next" action="Talk to Spark8Edge on WhatsApp" note="Tell us about your group, the work you need done, or an idea worth trying." />
+    <section className="section-space" aria-labelledby="about-gap"><div className="wrap work-grid"><h2 id="about-gap">The hardest project to get can be the first.</h2><div className="prose"><p>Learners need something to work on beyond a tutorial. Small organisations may have work ready to give someone but no clear place to look.</p><p>Spark8Edge is building a way for those needs to meet.</p></div></div></section>
+    <section className="warm-panel section-space" id="building" aria-labelledby="about-building"><div className="wrap"><h2 id="about-building">What we’re building now</h2><ul className="build-list"><li><h3>One practical programme</h3><p>A place to work on a skill you can put to use.</p><Link className="text-link" href="/youth-hub" prefetch={false}>Explore training</Link></li><li><h3>A local project network</h3><p>Organisations bring a brief and make the final decision on who does the work.</p><Link className="text-link" href="/organization" prefetch={false}>Find project talent</Link></li><li><h3>Room for partners</h3><p>Local groups can bring a venue, a brief or time to mentor.</p><Link className="text-link" href="/partnerships" prefetch={false}>See ways to contribute</Link></li></ul></div></section>
+    <section className="section-space" aria-labelledby="about-progress"><div className="wrap progress-notes"><h2 id="about-progress">What progress would look like</h2><div className="progress-pair"><div><h3>For a learner</h3><p>A piece of work they can share and explain: what they made, why and what they’d change.</p></div><div><h3>For an organisation</h3><p>A project brief clear enough to commission, or training that fits the people it supports.</p></div></div><p className="muted">These are outcomes we’re working towards, not results we claim to have delivered.</p></div></section>
+    <ContactBand intent="partner" title="Help shape what comes next." action="Talk to Spark8Edge on WhatsApp" note="Tell us about a group you support or a project you’d like to try." />
   </>;
 }

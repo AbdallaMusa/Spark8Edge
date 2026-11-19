@@ -8,6 +8,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
+  "manifest-src 'self'",
   `connect-src 'self'${isDev ? " ws:" : ""}`,
   "base-uri 'none'",
   "object-src 'none'",

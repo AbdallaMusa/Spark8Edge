@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   ...(process.env.VERCEL_ENV === "preview" ? { robots: { index: false, follow: false } } : {}),
   icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
+  manifest: "/manifest.json",
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en-KE"><body><SiteHeader/><main id="main" tabIndex={-1}>{children}</main><SiteFooter/></body></html>;
