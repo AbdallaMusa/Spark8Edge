@@ -1,18 +1,15 @@
 import Link from "next/link";
-import { ContactBand } from "@/components/OfferPage";
+import { routes } from "@/config/site";
 import { pageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = pageMetadata("/about-us", "About Spark8Edge and What We’re Building", "Learn what Spark8Edge is building in Nairobi: practical creative training, a local project network, and partnerships that connect the two.");
+export const metadata = pageMetadata(routes.about, "About Spark8Edge", "Learn about Spark8Edge, a Nairobi business working on practical creative training and helping organisations find people for projects.");
 
 export default function About() {
-  return <>
-    <section className="about-front" aria-labelledby="about-title"><div className="wrap about-hero">
-      <p className="kicker">About Spark8Edge</p><h1 id="about-title">More ways to learn and do creative work</h1>
-      <p className="lede">We want more people in Nairobi to have somewhere to practise a skill, get useful feedback and take on work they can point to.</p><Link className="text-link" href="#building" prefetch={false}>See what we’re building</Link>
-    </div></section>
-    <section className="section-space" aria-labelledby="about-gap"><div className="wrap work-grid"><h2 id="about-gap">The hardest project to get can be the first.</h2><div className="prose"><p>Learners need something to work on beyond a tutorial. Small organisations may have work ready to give someone but no clear place to look.</p><p>Spark8Edge is building a way for those needs to meet.</p></div></div></section>
-    <section className="warm-panel section-space" id="building" aria-labelledby="about-building"><div className="wrap"><h2 id="about-building">What we’re building now</h2><ul className="build-list"><li><h3>One practical programme</h3><p>A place to work on a skill you can put to use.</p><Link className="text-link" href="/youth-hub" prefetch={false}>Explore training</Link></li><li><h3>A local project network</h3><p>Organisations bring a brief and make the final decision on who does the work.</p><Link className="text-link" href="/organization" prefetch={false}>Find project talent</Link></li><li><h3>Room for partners</h3><p>Local groups can bring a venue, a brief or time to mentor.</p><Link className="text-link" href="/partnerships" prefetch={false}>See ways to contribute</Link></li></ul></div></section>
-    <section className="section-space" aria-labelledby="about-progress"><div className="wrap progress-notes"><h2 id="about-progress">What progress would look like</h2><div className="progress-pair"><div><h3>For a learner</h3><p>A piece of work they can share and explain: what they made, why and what they’d change.</p></div><div><h3>For an organisation</h3><p>A project brief clear enough to commission, or training that fits the people it supports.</p></div></div><p className="muted">These are outcomes we’re working towards, not results we claim to have delivered.</p></div></section>
-    <ContactBand intent="partner" title="Help shape what comes next." action="Talk to Spark8Edge on WhatsApp" note="Tell us about a group you support or a project you’d like to try." />
-  </>;
+  return <div className="wrap about-layout">
+    <section className="page-intro" aria-labelledby="about-title"><p className="kicker">Nairobi, Kenya</p><h1 id="about-title">About Spark8Edge</h1><p className="lede">Spark8Edge is a Nairobi business that runs practical creative training and helps organisations find people for project work.</p></section>
+    <section className="chapter prose" aria-labelledby="about-gap"><h2 id="about-gap">Why we do this work</h2><p>It’s hard to get a first creative project when you have no work to show. It’s also hard for a small organisation to know who to call when it needs something made. We started Spark8Edge to work on both problems.</p></section>
+    <section className="chapter about-founder" aria-labelledby="about-founder-name"><div><p className="kicker">Founder and CEO</p><h2 id="about-founder-name">Vanessa Mwando</h2></div><div className="prose"><p>Vanessa worked in the NGO sector before starting Spark8Edge. She leads the business and its work with local organisations.</p></div></section>
+    <section className="chapter prose" id="building" aria-labelledby="about-building"><h2 id="about-building">What we’re working on</h2><p>We have one <Link href={routes.training} prefetch={false}>training programme</Link> and we’re building a local network for <Link href={routes.talent} prefetch={false}>project work</Link>. We’d like to hear from <Link href={routes.partnerships} prefetch={false}>organisations</Link> that could bring a group, a venue or a brief.</p></section>
+    <section className="chapter prose about-contact" aria-labelledby="about-contact"><h2 id="about-contact">Get in touch</h2><Link className="text-link" href={routes.contact} prefetch={false}>Choose how to contact us</Link></section>
+  </div>;
 }

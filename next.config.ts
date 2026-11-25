@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { routes } from "./src/config/site";
 
 const isDev = process.env.NODE_ENV === "development";
 // Keep static prerendering. Next's bootstrap and inline styles still need allowances.
@@ -19,6 +20,12 @@ const csp = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { unoptimized: true },
+  async redirects() {
+    return [
+      { source: "/youth-hub", destination: routes.training, permanent: true },
+      { source: "/organization", destination: routes.talent, permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },

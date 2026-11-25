@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
 const routes = [
-  ['/', 'Creative training and talent in Nairobi', 'partner', 'nairobi-conversation'],
-  ['/organization', 'Find someone for your next project', 'talent'],
-  ['/youth-hub', 'Training for creative and digital work', 'training', 'nairobi-desk'],
-  ['/about-us', 'More ways to learn and do creative work', 'partner'],
-  ['/partnerships', 'Partner with Spark8Edge', 'partner', 'nairobi-skyline'],
+  ['/', 'Creative training and project talent in Nairobi', 'partner', 'nairobi-skyline'],
+  ['/find-talent', 'Find someone for your next project', 'talent'],
+  ['/training', 'Training for creative and digital work', 'training'],
+  ['/about-us', 'About Spark8Edge'],
+  ['/partnerships', 'Partner with Spark8Edge', 'partner'],
 ];
 for (const [path, heading, intent, photo] of routes) {
-  test(`${path} renders its offer and direct WhatsApp path`, async () => {
+  test(`${path} renders its content and contact path`, async () => {
     const response = await fetch(base + path);
     assert.equal(response.status, 200);
     const text = await response.text();
@@ -21,13 +21,14 @@ for (const [path, heading, intent, photo] of routes) {
       assert.match(image.headers.get('content-type'), /image\/webp/);
     }
     const links = [...text.matchAll(/href="(https:\/\/wa\.me\/\d+\?text=[^"]+)"/g)].map(m => new URL(m[1]));
-    assert.ok(links.some(link => link.searchParams.get('text')?.toLowerCase().includes(intent)), `Expected ${intent} contact link`);
+    if (intent) assert.ok(links.some(link => link.searchParams.get('text')?.toLowerCase().includes(intent)), `Expected ${intent} contact link`);
+    else assert.match(text, /href="\/contact"[^>]*>Choose how to contact us/);
     assert.doesNotMatch(text, /href="#"|\+254\*|Placeholder for client logos|FinTech Nairobi/);
   });
 }
 test('About is an image-free company page and the portrait is no longer served', async () => {
   const about = await (await fetch(base + '/about-us')).text();
-  assert.doesNotMatch(about.match(/<main[^>]*>[\s\S]*?<\/main>/)?.[0] ?? '', /<img\b|<picture\b|Vanessa Mwando/);
+  assert.doesNotMatch(about.match(/<main[^>]*>[\s\S]*?<\/main>/)?.[0] ?? '', /<img\b|<picture\b/);
   for (const path of ['/', '/about-us']) {
     const html = await (await fetch(base + path)).text();
     assert.doesNotMatch(html, /vanessa-mwando|\/share\/founder\.jpg/);
@@ -37,7 +38,7 @@ test('About is an image-free company page and the portrait is no longer served',
   }
 });
 test('every public content page has four or five named sections', async () => {
-  for (const path of [...routes.map(row => row[0]), '/guides/creative-project-brief']) {
+  for (const path of [...routes.map(row => row[0]), '/guides/creative-project-brief', '/contact']) {
     const html = await (await fetch(base + path)).text();
     const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
     const sections = [...main.matchAll(/<section\b[^>]*aria-labelledby="([^"]+)"/g)].map(m => m[1]);
@@ -68,7 +69,7 @@ test('mobile navigation exposes real links behind a labelled control', async () 
   const menu = html.match(/<details[^>]*class="mobile-menu"[\s\S]*?<\/details>/)?.[0];
   assert.ok(menu, 'Expected a native disclosure for mobile navigation');
   assert.match(menu, /<summary[^>]*>[\s\S]*?Menu/);
-  for (const path of ['/youth-hub', '/organization', '/partnerships', '/about-us']) {
+  for (const path of ['/training', '/find-talent', '/partnerships', '/about-us', '/contact']) {
     assert.ok(menu.includes(`href="${path}"`), `Menu is missing ${path}`);
   }
 });
@@ -86,14 +87,26 @@ test('all three homepage paths come before the first editorial photo', async () 
   const html = await (await fetch(base + '/')).text();
   const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
   const firstPhoto = main.indexOf('<img');
-  assert.ok(firstPhoto > 0);
-  for (const path of ['/youth-hub', '/organization', '/partnerships']) {
+  const navigation = main.match(/<nav[^>]*aria-label="Explore by audience"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(navigation, 'The homepage needs a named directory of audience routes');
+  for (const path of ['/training', '/find-talent', '/partnerships']) {
+    assert.ok(navigation.includes(`href="${path}"`), `Directory is missing ${path}`);
     const position = main.indexOf(`href="${path}"`);
-    assert.ok(position >= 0 && position < firstPhoto, `Expected ${path} before the photo`);
+    assert.ok(position >= 0 && (firstPhoto === -1 || position < firstPhoto), `Expected ${path} before the photo`);
   }
 });
 test('canonical sitemap includes the partnerships page', async () => {
   const response = await fetch(base + '/sitemap.xml');
   assert.equal(response.status, 200);
   assert.match(await response.text(), /<loc>https:\/\/www\.spark8edge\.co\.ke\/partnerships<\/loc>/);
+});
+
+
+test('homepage leads with what Spark8Edge does, not a stock image', async () => {
+  const html = await (await fetch(base + '/')).text();
+  const opening = html.match(/<section[^>]*aria-labelledby="home-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(opening);
+  assert.match(opening, /Creative training and project talent in Nairobi/);
+  assert.doesNotMatch(opening, /<img\b|<picture\b/);
+  assert.match(opening, /href="\/partnerships"[^>]*>Explore partnerships/);
 });

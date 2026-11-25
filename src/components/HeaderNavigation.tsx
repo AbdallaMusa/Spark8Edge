@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import ContactLink from "./ContactLink";
-import { navigationLinks } from "@/config/site";
+import { navigationLinks, routes } from "@/config/site";
 
 export function HeaderNavigation() {
   const pathname = usePathname();
@@ -15,9 +14,13 @@ export function HeaderNavigation() {
       onClick={() => { if (menu.current?.open) menu.current.open = false; }}>{label}</Link>
   ));
 
+  const contact = <Link className="button" href={routes.contact} prefetch={false}
+    aria-current={pathname === routes.contact ? "page" : undefined}
+    onClick={() => { if (menu.current?.open) menu.current.open = false; }}>Contact</Link>;
+
   return <>
     <nav className="desktop-nav" aria-label="Main navigation">{items}</nav>
-    <div className="desktop-contact"><ContactLink intent="partner">Discuss a partnership</ContactLink></div>
+    <div className="desktop-contact">{contact}</div>
     <details className="mobile-menu" ref={menu} onBlur={(event) => {
       if (menu.current?.open && !event.currentTarget.contains(event.relatedTarget)) menu.current.open = false;
     }} onKeyDown={(event) => {
@@ -27,7 +30,7 @@ export function HeaderNavigation() {
       }
     }}>
       <summary ref={toggle}>Menu <span className="menu-glyph" aria-hidden="true"><i/><i/></span></summary>
-      <nav aria-label="Mobile navigation">{items}<ContactLink intent="partner">Discuss a partnership on WhatsApp</ContactLink></nav>
+      <nav aria-label="Mobile navigation">{items}{contact}</nav>
     </details>
   </>;
 }

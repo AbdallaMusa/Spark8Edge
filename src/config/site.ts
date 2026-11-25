@@ -1,4 +1,20 @@
-export const navigationLinks = [["Training", "/youth-hub"], ["Find talent", "/organization"], ["Partnerships", "/partnerships"], ["About", "/about-us"]] as const;
+export const routes = {
+  home: "/",
+  training: "/training",
+  talent: "/find-talent",
+  partnerships: "/partnerships",
+  about: "/about-us",
+  contact: "/contact",
+  brief: "/guides/creative-project-brief",
+  map: "/site-map",
+} as const;
+
+export const navigationLinks = [
+  ["Training", routes.training],
+  ["Find talent", routes.talent],
+  ["Partnerships", routes.partnerships],
+  ["About", routes.about],
+] as const;
 
 export const siteConfig = {
   name: "Spark8Edge",

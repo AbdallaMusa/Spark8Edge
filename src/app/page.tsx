@@ -1,45 +1,39 @@
 import Link from "next/link";
-import ContactLink from "@/components/ContactLink";
 import { EditorialPhoto } from "@/components/EditorialPhoto";
 import { ContactBand } from "@/components/OfferPage";
+import { routes } from "@/config/site";
 import { organization, JsonLd } from "@/lib/structuredData";
 import { pageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = pageMetadata("/", "Creative Training and Talent in Nairobi", "Ask about creative training, find someone for a project or propose a partnership with Spark8Edge in Nairobi.", "home");
+export const metadata = pageMetadata(routes.home, "Creative Training and Project Talent in Nairobi", "Spark8Edge runs a practical training programme, helps local organisations find project talent, and works with groups that want to make training more accessible.", "partnerships");
 
-const paths = [
-  { href: "/youth-hub", title: "Explore training", detail: "Ask what the programme covers." },
-  { href: "/organization", title: "Find talent", detail: "Bring us a project brief." },
-  { href: "/partnerships", title: "Partner with us", detail: "Support training or bring real work." },
+const pathways = [
+  { name: "Training", href: routes.training, description: "Ask what the programme covers, when it runs and what you’ll need." },
+  { name: "Find talent", href: routes.talent, description: "Tell us what needs making. We’ll discuss who could do the work." },
+  { name: "Partnerships", href: routes.partnerships, description: "Bring a learner group, a room or a creative project." },
 ];
 
 export default function Home() {
   return <>
     <JsonLd data={organization} />
-    <section className="home-front" aria-labelledby="home-title">
-      <div className="wrap front-grid">
-        <div className="front-copy">
-          <p className="kicker">Nairobi, Kenya</p>
-          <h1 id="home-title">Creative training and talent in Nairobi</h1>
-          <p className="lede">Learn a creative skill, find someone for a project, or help more people get a start.</p>
-          <ContactLink intent="partner">Discuss a partnership on WhatsApp</ContactLink>
-          <nav className="front-paths" aria-label="Ways to work with Spark8Edge">
-            {paths.map(({ href, title, detail }) => <Link key={href} href={href} prefetch={false}><span><strong>{title}</strong><small>{detail}</small></span><span className="arrow" aria-hidden="true">↗</span></Link>)}
-          </nav>
-        </div>
-        <div className="front-photo"><EditorialPhoto photo="conversation" /></div>
+    <section className="masthead" aria-labelledby="home-title"><div className="wrap">
+      <div className="edition-line"><span>Creative training and project support</span><span>Nairobi, Kenya</span></div>
+      <div className="masthead-grid">
+        <h1 id="home-title">Creative training and project talent in Nairobi</h1>
+        <div className="masthead-note"><p>We run practical training and help organisations find people for creative projects. We’re looking for local partners who can host or support training.</p><Link className="button" href={routes.partnerships} prefetch={false}>Explore partnerships</Link></div>
       </div>
+      <nav className="audience-index" aria-label="Explore by audience"><ul>{pathways.map(({ name, href, description }) => <li key={href}>
+        <Link href={href} prefetch={false}><strong>{name}</strong><span>{description}</span><span className="row-arrow" aria-hidden="true">→</span></Link>
+      </li>)}</ul></nav>
+    </div></section>
+    <section className="field-note wrap" aria-labelledby="field-note-title">
+      <div className="field-note-copy"><p className="kicker">Partnerships</p><h2 id="field-note-title">A room for a group to learn in</h2><p>A room on a Saturday could be enough to start a conversation. If your organisation already works with a group in Nairobi and has space to spare, we can talk about what people want to learn and what they’d need to take part.</p><a className="text-link" href={routes.partnerships + "#host"}>See how hosting could work</a></div>
+      <EditorialPhoto photo="skyline" />
     </section>
-    <section className="small-statement" aria-labelledby="home-purpose">
-      <div className="wrap statement-grid"><h2 id="home-purpose">Where practice meets a real brief.</h2><div><p>Watching a tutorial is one thing. Making something for an audience, getting feedback and trying again is another. That’s the kind of practice Spark8Edge wants to make easier to find.</p><Link className="text-link" href="/about-us" prefetch={false}>What we’re building</Link></div></div>
-    </section>
-    <section className="section-space" aria-labelledby="home-brief">
-      <div className="wrap split-feature"><div className="narrow prose"><p className="kicker">The project desk</p><h2 id="home-brief">What would go into a one-minute film?</h2><p>Say a community group wants a short event recap. The editor needs to know who will watch it, when it’s due and who can approve the cut. A few useful details beat a long proposal.</p><Link className="text-link" href="/guides/creative-project-brief" prefetch={false}>Read the project brief guide</Link></div>
-      <aside className="specimen" aria-label="Sample project brief"><p className="kicker">Sample brief · Not client work</p><h3>A community event recap</h3><dl><div><dt>Deliverable</dt><dd>One captioned, vertical 60-second video</dd></div><div><dt>For</dt><dd>People deciding whether to attend the next event</dd></div><div><dt>Before filming</dt><dd>Confirm consent, audience and who signs off</dd></div></dl></aside></div>
-    </section>
-    <section className="partner-invite" aria-labelledby="home-contribute">
-      <div className="wrap invite-grid"><h2 id="home-contribute">What could your organisation bring?</h2><ul><li>A place for people to practise.</li><li>A brief with a real audience.</li><li>Time to give useful feedback.</li></ul><Link className="text-link" href="/partnerships" prefetch={false}>Explore the partnership options</Link></div>
-    </section>
-    <ContactBand intent="partner" title="Let’s start with what you have." action="Message Spark8Edge on WhatsApp" note="Tell us who it’s for, what you’d like to do and what you can bring." />
+    <section className="resource-strip" aria-labelledby="home-brief"><div className="wrap resource-pass">
+      <div><p className="kicker">Free project resource</p><h2 id="home-brief">A brief you can send in one message</h2></div>
+      <div className="prose"><p>If you’re asking someone to make a poster or edit a video, tell them who it’s for, what you need back and when you need it. Our template gives you a place to start.</p><Link className="text-link" href={routes.brief} prefetch={false}>Read the project brief guide</Link></div>
+    </div></section>
+    <ContactBand intent="partner" title="Have a partnership in mind?" action="Talk partnerships on WhatsApp" note="Tell us who you work with and what you have in mind. You don’t need to send a proposal." />
   </>;
 }
