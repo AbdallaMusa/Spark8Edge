@@ -1,11 +1,9 @@
-import { MetadataRoute } from 'next'
- 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://spark8edge.co.ke';
-  const staticRoutes = ['/', '/youth-hub', '/organization', '/about-us'];
+import type { MetadataRoute } from "next";
+import { routes, siteConfig } from "@/config/site";
 
-  return staticRoutes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
+export default function sitemap(): MetadataRoute.Sitemap {
+  const { home, training, talent, partnerships, about, contact, brief } = routes;
+  return [home, training, talent, partnerships, about, contact, brief].map(path => ({
+    url: new URL(path, siteConfig.url).href,
   }));
 }

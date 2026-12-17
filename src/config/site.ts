@@ -1,18 +1,26 @@
+export const routes = {
+  home: "/",
+  training: "/training",
+  talent: "/find-talent",
+  partnerships: "/partnerships",
+  about: "/about-us",
+  contact: "/contact",
+  brief: "/guides/creative-project-brief",
+  map: "/site-map",
+} as const;
+
+export const navigationLinks = [
+  ["Home", routes.home],
+  ["Training", routes.training],
+  ["Find talent", routes.talent],
+  ["Partnerships", routes.partnerships],
+  ["About", routes.about],
+] as const;
+
+export const serviceLinks = navigationLinks.slice(1, 4);
+
 export const siteConfig = {
   name: "Spark8Edge",
-  description:
-    "Empowering Kenya's Next Generation through AI & Strategic Brand Intelligence.",
-  url: "https://spark8edge.co.ke",
-  emails: {
-    contact: "info@spark8edge.co.ke", // Replaces vanessamwando@gmail
-    newsletter: "subscribe@spark8edge.co.ke",
-    youth: "youth@spark8edge.co.ke",
-    corporate: "corporate@spark8edge.co.ke",
-  },
-  links: {
-    whatsapp: "https://wa.me/254727712711", // Add your number if known
-  },
-  security: {
-    turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAACMhAS1DKNYMAxXh",
-  },
+  description: "Practical creative training, project talent and partnerships in Nairobi, Kenya.",
+  url: "https://www.spark8edge.co.ke",
 };
