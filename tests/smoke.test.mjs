@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
 const routes = [
-  ['/', 'Practical creative training and project talent', null, 'nairobi-conversation'],
+  ['/', 'Practical creative training and project talent', null, 'project-team'],
   ['/find-talent', 'Find someone for your creative project', 'talent'],
   ['/training', 'Training in creative and digital skills', 'training'],
   ['/about-us', 'About Spark8Edge'],

@@ -27,7 +27,7 @@ export default function Home() {
         <p className="lede" data-enter="" style={at(1)}>We train people in creative and digital skills, connect organisations with people for project work, and partner with local groups to make training easier to reach.</p>
         <div className="acts" data-enter="" style={at(2)}><a className="btn gold" href={routes.partnerships}>Partner with us</a><a className="btn outline" href={routes.training}>Explore training</a></div>
       </div>
-      <Photo photo="conversation" priority data-enter="" style={at(3)} />
+      <Photo photo="team" priority data-enter="" style={at(3)} />
     </div></section>
 
     <nav className="strip" aria-label="Explore by audience"><div className="wrap">

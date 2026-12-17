@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
 const images = {
-  home: { url: "/share/home.jpg", alt: "People talking on a hillside in Nairobi" },
+  home: { url: "/share/home.jpg", alt: "Young people working together around a laptop" },
   talent: { url: "/share/talent.jpg", alt: "Creative work at a desk in Nairobi" },
   partnerships: { url: "/share/partnerships.jpg", alt: "The Nairobi skyline" },
 };

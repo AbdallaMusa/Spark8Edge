@@ -6,9 +6,9 @@ Design references consulted via GitHub: [Anthropic Frontend Design](https://gith
 
 | Site file | Source |
 | --- | --- |
-| `nairobi-conversation.webp` | [People Conversing on Hilltop in Nairobi](https://www.pexels.com/photo/people-conversing-on-hilltop-in-nairobi-30661416/), MC G’Zay |
+| `project-team.webp` (homepage hero, and `share/home.jpg`) | [Diverse Team Collaborating on Project at Desk](https://www.pexels.com/photo/desk-laptop-working-men-9432945/), Monstera Production. Chosen because it shows hands-on work around a laptop, matching the hero’s training and project-talent message. Location not stated, so the file name doesn’t claim Nairobi. |
 | `nairobi-desk.webp` | [Man Working on Computer in an Office](https://www.pexels.com/photo/man-working-on-computer-in-an-office-19805876/), Naboth Otieno |
 | `nairobi-skyline.webp` | [Aerial View of Nairobi’s Modern Cityscape](https://www.pexels.com/photo/aerial-view-of-nairobi-s-modern-cityscape-29069429/), Ken Mwaura |
 
 
-The `-384`, `-640`, `-768` and `-1152` WebPs are pre-sized variants of the same originals, selected by the browser. The Nairobi photographs are contextual imagery under the [Pexels license](https://www.pexels.com/license/). They do not depict Spark8Edge trainees, staff or clients. Replace them with permissioned photographs of real company work as it becomes available. The Manrope license is next to the font in `public/fonts/`.
+The `-384`, `-640`, `-768` and `-1152` WebPs are pre-sized variants of the same originals, selected by the browser. These photographs are contextual imagery under the [Pexels license](https://www.pexels.com/license/). They do not depict Spark8Edge trainees, staff or clients. Replace them with permissioned photographs of real company work as it becomes available. The Manrope license is next to the font in `public/fonts/`.

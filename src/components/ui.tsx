@@ -8,7 +8,7 @@ type Intent = "partner" | "talent" | "training";
 export const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
 const photos = {
-  conversation: { file: "nairobi-conversation", alt: "Three young men standing on a mound of earth in Nairobi, one pointing into the distance" },
+  team: { file: "project-team", alt: "Five young people gathered around a laptop and printed charts at a work table, one typing while the others point and read along" },
   desk: { file: "nairobi-desk", alt: "A laptop and notebook on a desk in Nairobi" },
   skyline: { file: "nairobi-skyline", alt: "A view across Nairobi’s city centre" },
 };
