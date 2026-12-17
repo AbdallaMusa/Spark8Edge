@@ -1,33 +1,28 @@
-import Link from "next/link";
 import { routes } from "@/config/site";
 import { pageMetadata } from "@/lib/pageMetadata";
+import { PageHead } from "@/components/ui";
 
 export const metadata = {
-  ...pageMetadata(routes.map, "Site Map", "Browse Spark8Edge’s training, project talent, partnerships, and resources."),
+  ...pageMetadata(routes.map, "Site Map", "Browse Spark8Edge’s training, project talent, partnerships and resources."),
   robots: { index: false, follow: process.env.VERCEL_ENV !== "preview" },
 };
 
-const groups = [
-  { title: "Learn, hire or collaborate", pages: [
-    { title: "Training", href: routes.training, detail: "See what to ask about the programme, dates and requirements." },
-    { title: "Find talent", href: routes.talent, detail: "Find out how to brief a project and discuss a possible fit." },
-    { title: "Partnerships", href: routes.partnerships, detail: "Explore ways to host, bring a project or mentor." },
-  ] },
-  { title: "About and contact", pages: [
-    { title: "Home", href: routes.home, detail: "Choose the path that fits why you’re here." },
-    { title: "About Spark8Edge", href: routes.about, detail: "Read about why Spark8Edge exists and what we’re building." },
-    { title: "Contact", href: routes.contact, detail: "Choose a WhatsApp enquiry, email or call." },
-  ] },
-  { title: "Resource for organisations", pages: [
-    { title: "Creative project brief guide", href: routes.brief, detail: "Read the guide and download a plain-text brief template." },
-  ] },
-];
+const pages = [
+  ["Home", routes.home, "What we do and how to start."],
+  ["Training", routes.training, "What to ask about the programme, dates and fees."],
+  ["Find talent", routes.talent, "Write a project brief and see how it works."],
+  ["Partnerships", routes.partnerships, "Host a group, offer a project or give feedback."],
+  ["About Spark8Edge", routes.about, "Why we started and who leads the business."],
+  ["Contact", routes.contact, "Choose a topic and message us, or email."],
+  ["Creative project brief guide", routes.brief, "Read the guide and download a plain-text template."],
+] as const;
 
 export default function SiteMap() {
   return <>
-    <section className="utility-front" aria-labelledby="map-title"><div className="wrap utility-hero"><h1 id="map-title">Site map</h1></div></section>
-    {groups.map(({ title, pages }, index) => <section key={title} className="wrap sitemap-group" aria-labelledby={`sitemap-group-${index}`}>
-      <h2 id={`sitemap-group-${index}`}>{title}</h2><ul>{pages.map(({ title, href, detail }) => <li key={href}><Link className="text-link" href={href} prefetch={false}>{title}</Link><p>{detail}</p></li>)}</ul>
-    </section>)}
+    <PageHead crumb="Site map" id="map-title" title="Site map" lede="Every page on the Spark8Edge website." />
+    <section className="sec" aria-labelledby="map-list"><div className="wrap">
+      <h2 id="map-list" className="small" style={{ marginBottom: 16 }}>All pages</h2>
+      <ul className="sitemap-list">{pages.map(([title, href, detail]) => <li key={href}><a className="more" href={href}>{title}</a><p>{detail}</p></li>)}</ul>
+    </div></section>
   </>;
 }

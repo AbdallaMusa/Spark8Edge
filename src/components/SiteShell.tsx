@@ -1,25 +1,27 @@
-import Link from "next/link";
-import ContactLink from "./ContactLink";
-import { displayPhone, email } from "@/config/contact.mjs";
-import { navigationLinks, routes } from "@/config/site";
+import { contactHref, email } from "@/config/contact.mjs";
+import { routes, serviceLinks } from "@/config/site";
 import { HeaderNavigation } from "./HeaderNavigation";
 
 export function SiteHeader() {
-  return <><a href="#main" className="skip">Skip to content</a><header className="header"><div className="wrap header-inner">
-    <Link prefetch={false} className="wordmark wordmark-reveal" href={routes.home} aria-label="Spark8Edge home">
-      <span className="wordmark-slot" aria-hidden="true"><span className="wordmark-left">Spark</span></span>
+  return <><a href="#main" className="skip">Skip to content</a><header className="top"><div className="wrap">
+    <a className="logo" href={routes.home} aria-label="Spark8Edge home" title="Go to home page">
+      <span className="slot" aria-hidden="true"><span className="wordmark-left">Spark</span></span>
       <span className="wordmark-eight" aria-hidden="true">8</span>
-      <span className="wordmark-slot" aria-hidden="true"><span className="wordmark-right">Edge</span></span>
-    </Link>
+      <span className="slot" aria-hidden="true"><span className="wordmark-right">Edge</span></span>
+    </a>
     <HeaderNavigation />
   </div></header></>;
 }
 
 export function SiteFooter() {
-  return <footer className="footer"><div className="wrap footer-grid">
-    <div><Link prefetch={false} className="wordmark" href={routes.home}>Spark<span>8</span>Edge</Link><p>Creative training and project support.<br />Nairobi, Kenya.</p></div>
-    <nav aria-label="Explore"><h2>Explore</h2>{navigationLinks.map(([label, href]) => <Link key={href} href={href} prefetch={false}>{label}</Link>)}</nav>
-    <nav aria-label="Resources"><h2>Resources</h2><Link href={routes.brief} prefetch={false}>Project brief guide</Link><Link href={routes.map} prefetch={false}>Site map</Link></nav>
-    <div><h2>Get in touch</h2><Link href={routes.contact} prefetch={false}>Contact Spark8Edge</Link><ContactLink intent="general" quiet>WhatsApp {displayPhone}</ContactLink><a href={`mailto:${email}`}>{email}</a></div>
+  return <footer className="foot"><div className="wrap">
+    <div className="cols">
+      <div><a className="logo" href={routes.home} aria-label="Spark8Edge home"><span>Spark</span><span className="wordmark-eight">8</span><span>Edge</span></a>
+        <p style={{ marginTop: 12, maxWidth: "22rem" }}>Practical creative training and project talent in Nairobi, Kenya.</p></div>
+      <nav aria-label="Services"><h2>Services</h2>{serviceLinks.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
+      <nav aria-label="Company"><h2>Company</h2><a href={routes.home}>Home</a><a href={routes.about}>About</a><a href={routes.brief}>Project brief guide</a><a href={routes.map}>Site map</a></nav>
+      <div><h2>Contact</h2><a href={routes.contact}>Contact us</a><a href={contactHref("general")}>WhatsApp</a><a href={`mailto:${email}`}>{email}</a><p>Nairobi, Kenya</p></div>
+    </div>
+    <div className="base"><span>© {new Date().getFullYear()} Spark8Edge</span><span>Photos from Pexels, used for illustration only</span></div>
   </div></footer>;
 }

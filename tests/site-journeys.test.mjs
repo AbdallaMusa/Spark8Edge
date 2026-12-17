@@ -59,9 +59,11 @@ test('contact has three audience-specific WhatsApp drafts and no on-site form', 
 
 test('organisation with a brief can message directly; one without a brief can download the template', async () => {
   const html = await page('/find-talent');
-  const ready = html.match(/href="(https:\/\/wa\.me\/[^"]+)"[^>]*><span><strong>I’ve got a brief/);
-  assert.match(new URL(ready?.[1] ?? 'https://example.com').searchParams.get('text') ?? '', /looking for talent/);
-  assert.match(html, /href="\/guides\/creative-project-brief"[^>]*><span><strong>I need to write a brief/);
+  const composer = html.match(/<section[^>]*id="consultation-form"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const link = composer.match(/href="(https:\/\/wa\.me\/[^"]+)"/)?.[1];
+  assert.match(new URL(link ?? 'https://example.com').searchParams.get('text') ?? '', /looking for talent/);
+  assert.match(html, /href="\/guides\/creative-project-brief"/);
+  assert.match(await page('/guides/creative-project-brief'), /href="\/downloads\/creative-project-brief\.txt"/);
   const download = await fetch(base + '/downloads/creative-project-brief.txt');
   assert.equal(download.status, 200);
   assert.match(download.headers.get('content-type'), /^text\/plain/);

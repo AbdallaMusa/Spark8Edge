@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "@/components/SiteShell";
+import { SiteEffects } from "@/components/SiteEffects";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: "Spark8Edge | Training, Talent and Partnerships in Nairobi", template: "%s | Spark8Edge" },
+  title: { default: "Spark8Edge | Creative Training and Project Talent in Nairobi", template: "%s | Spark8Edge" },
   description: siteConfig.description,
   openGraph: { siteName: "Spark8Edge", type: "website", locale: "en_KE" },
   twitter: { card: "summary_large_image" },
@@ -13,6 +14,17 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
   manifest: "/manifest.json",
 };
+
+// Mark scripting as available before first paint; if the app never hydrates, show every reveal after 2.5s.
+const boot = "document.documentElement.classList.add('js');setTimeout(function(){if(!document.documentElement.dataset.fx)document.documentElement.classList.add('fx-fallback')},2500)";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en-KE"><body><SiteHeader/><main id="main" tabIndex={-1}>{children}</main><SiteFooter/></body></html>;
+  return <html lang="en-KE" suppressHydrationWarning>
+    <head>
+      <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+      <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+      <script dangerouslySetInnerHTML={{ __html: boot }} />
+    </head>
+    <body><SiteHeader /><main id="main" tabIndex={-1}>{children}</main><SiteFooter /><SiteEffects /></body>
+  </html>;
 }

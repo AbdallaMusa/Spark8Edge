@@ -1,23 +1,31 @@
-import { pageMetadata } from "@/lib/pageMetadata";
-import { ContactBand } from "@/components/OfferPage";
-import { SectionIndex } from "@/components/SectionIndex";
 import { routes } from "@/config/site";
+import { pageMetadata } from "@/lib/pageMetadata";
+import { Block, Cta, PageHead, SideCard, Steps } from "@/components/ui";
 
-export const metadata = pageMetadata(routes.partnerships, "Training and Community Partnerships in Kenya", "Discuss hosting training, sharing a creative project or reviewing learner work with Spark8Edge in Nairobi.", "partnerships");
+export const metadata = pageMetadata(routes.partnerships, "Partner with Spark8Edge in Nairobi", "Work with Spark8Edge to make practical creative training easier to reach in Nairobi: host a learner group, offer a live project or give time and feedback.", "partnerships");
 
 export default function Partnerships() {
-  return <div className="wrap">
-    <section className="partner-opening" aria-labelledby="partners-title">
-      <div className="page-intro"><p className="kicker">For organisations and community groups</p><h1 id="partners-title">Partner with Spark8Edge</h1><p className="lede">Work with us to make practical creative training easier to access. Tell us who you already work with and what you could offer.</p></div>
-      <SectionIndex items={[["contribute", "What you could offer"], ["partner-brief", "Example"], ["next-steps", "What happens next"], ["contact", "Contact"]]} />
-    </section>
-    <section className="rule-section partner-roles" id="contribute" aria-labelledby="partners-roles"><h2 id="partners-roles">What you could offer</h2><dl className="detail-table partner-list">
-      <div id="host"><dt>Space or help reaching learners</dt><dd>If you run a youth group or have a room people can use, let’s talk about who could take part and what the space would need.</dd></div>
-      <div id="project"><dt>A project for people to work on</dt><dd>Tell us about something your organisation needs made. Share who it’s for, when it’s due and who could give feedback.</dd></div>
-      <div id="mentor"><dt>Time to review work</dt><dd>Look at a draft with someone. Explain what’s working, what could change and how you’d handle a similar brief.</dd></div>
-    </dl></section>
-    <section className="rule-section reading-section partner-example" id="partner-brief" aria-labelledby="partners-example"><div><p className="kicker">Example partnership</p><h2 id="partners-example">A youth group has a room on Saturdays</h2></div><div className="prose"><p>The group could invite learners and arrange the room. Together we’d check what people want to learn and whether the programme fits. Before setting a date, we’d agree on the equipment and support people need.</p><p className="small-print">This is an example, not an existing partnership.</p></div></section>
-    <section className="rule-section reading-section" id="next-steps" aria-labelledby="partners-process"><h2 id="partners-process">What happens next</h2><div className="prose"><p>We’ll talk through who the idea is for and what each side can offer. If there’s a fit, we can agree on a small first step and who’ll be responsible for it.</p></div></section>
-    <ContactBand intent="partner" title="Tell us what you have in mind" action="Talk partnerships on WhatsApp" note="Start with the name of your organisation, the people you work with and what you could bring." />
-  </div>;
+  return <>
+    <PageHead crumb="Partnerships" id="partnerships-title" title="Partner with Spark8Edge" lede="We’re looking for organisations in Nairobi that can help make practical creative training easier to reach." />
+    <div className="sec"><div className="wrap layout"><div>
+      <Block first id="ways" title="Ways to partner">
+        <p>Partnerships can start small. Tell us what you could offer and who you already work with.</p>
+        <div className="grid2">
+          <div id="host"><h3>Host a learner group</h3><p>A room on a Saturday, or help reaching a group of young people you already work with.</p></div>
+          <div id="project"><h3>Offer a live project</h3><p>Something your organisation needs made, with a clear audience, a deadline and someone to give feedback.</p></div>
+          <div id="mentor" className="wide"><h3>Give time and feedback</h3><p>Review a learner’s draft and explain what’s working, what could change and how you’d approach a similar brief.</p></div>
+        </div>
+      </Block>
+      <Block id="process" title="How a partnership comes together">
+        <Steps items={[["Tell us who it’s for", "Your organisation, the group you work with and what you could contribute."], ["Work out what’s feasible", "People, time, space, equipment and support."], ["Agree a small first step", "Who does what, and how we’ll both tell whether it was useful."]]} />
+      </Block>
+      <Block id="example" title="An example">
+        <p>A youth group has a room free on Saturdays. The group invites learners and arranges the room. Together we check what people want to learn and whether the programme fits, then agree on the equipment and support needed before setting a date.</p>
+        <p className="small">This is an illustration, not an existing partnership.</p>
+      </Block>
+    </div>
+    <SideCard title="Discuss a partnership" text="Start with your organisation’s name, who you work with and what you could bring." intent="partner" label="Message on WhatsApp" links={[["#ways", "Ways to partner"], ["#process", "How it comes together"], ["#example", "An example"]]} />
+    </div></div>
+    <Cta id="contact" title="Let’s find a first step together" text="A short message is enough. We’ll reply to arrange a conversation." />
+  </>;
 }
