@@ -139,3 +139,11 @@ test('scroll reveals only hide content once scripting is confirmed, and reduced 
   for (const selector of hiding) assert.match(selector, /^\.js /, `reveal hidden without .js: ${selector}`);
   assert.match(css, /prefers-reduced-motion:\s*reduce\)\{[\s\S]*?\.js \[data-reveal\]\{opacity:1/);
 });
+
+test('fonts and photos are cached by browsers and HTTPS is enforced', async () => {
+  const font = await fetch(base + '/fonts/manrope-latin.woff2');
+  assert.match(font.headers.get('cache-control') ?? '', /max-age=31536000/);
+  const photo = await fetch(base + '/photos/nairobi-desk-1152.webp');
+  assert.match(photo.headers.get('cache-control') ?? '', /max-age=2592000/);
+  assert.match((await fetch(base + '/')).headers.get('strict-transport-security') ?? '', /max-age=63072000/);
+});
